@@ -46,3 +46,13 @@ Feature: Refuse quiz attempts from virtual machines
     And I should see "Device check" in the "Start attempt" "dialogue"
     And I click on "Start attempt" "button" in the "Start attempt" "dialogue"
     And I should see "Is this a test?"
+
+  Scenario: The teacher previews the quiz although strict mode refuses the browser
+    Given the following config values are set as admin:
+      | strictmode | 1 | quizaccess_novm |
+    And I am on the "Quiz 1" "quiz activity editing" page logged in as "teacher"
+    And I expand all fieldsets
+    And I set the field "Block virtual machines" to "Yes"
+    And I press "Save and display"
+    When I press "Preview quiz"
+    Then I should see "Is this a test?"

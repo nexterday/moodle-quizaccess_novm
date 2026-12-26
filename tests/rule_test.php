@@ -27,6 +27,8 @@ require_once($CFG->dirroot . '/mod/quiz/accessrule/novm/rule.php');
 require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_novm::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(vm_detected::class)]
 /**
  * Tests of the rule, its setting and its backup.
  *
@@ -63,6 +65,7 @@ final class rule_test extends \advanced_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('report_provider')]
     /**
      * Judges reports with and without the strict mode.
      *
@@ -96,9 +99,22 @@ final class rule_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $quiz = $this->create_quiz();
+        $context = \context_course::instance($quiz->course);
+        foreach (['student' => true, 'teacher' => false, 'editingteacher' => false] as $role => $ischecked) {
+            $this->setUser($this->getDataGenerator()->create_and_enrol(get_course($quiz->course), $role));
+            // The settings object remembers whether its first user may preview.
+            $rule = \quizaccess_novm::make(quiz_settings::create($quiz->id), time(), false);
+            $this->assertSame($ischecked, $rule->is_preflight_check_required(null), $role);
+        }
+        // More time is no reason to skip the check.
+        $student = $this->getDataGenerator()->create_and_enrol(get_course($quiz->course), 'student');
+        $extra = $this->getDataGenerator()->create_role();
+        assign_capability('mod/quiz:ignoretimelimits', CAP_ALLOW, $extra, $context->id);
+        role_assign($extra, $student->id, $context->id);
+        $this->setUser($student);
         $settings = quiz_settings::create($quiz->id);
-        $this->assertNotNull(\quizaccess_novm::make($settings, time(), false));
-        $this->assertNull(\quizaccess_novm::make($settings, time(), true));
+        $this->assertTrue(\quizaccess_novm::make($settings, time(), true)->is_preflight_check_required(null));
+        $this->setAdminUser();
 
         $quiz->novm_enabled = 0;
         \quizaccess_novm::save_settings($quiz);
@@ -112,6 +128,7 @@ final class rule_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $quiz = $this->create_quiz();
+        $this->setUser($this->getDataGenerator()->create_and_enrol(get_course($quiz->course), 'student'));
         $rule = \quizaccess_novm::make(quiz_settings::create($quiz->id), time(), false);
         $this->assertTrue($rule->is_preflight_check_required(null));
 

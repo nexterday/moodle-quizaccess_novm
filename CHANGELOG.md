@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+2026-12-26
+
+- Teachers can preview a quiz from every computer, as the README says. Only people with the right to ignore time limits were
+  left out before, and no role of Moodle has it by default. In strict mode, teachers in a virtual machine could not open their quiz.
+- Learners with the right to ignore time limits are checked like all others.
+
 ## 0.2.0
 2026-12-25
 

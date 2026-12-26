@@ -25,6 +25,16 @@ Teachers and previews are never checked. Each finding is an event in the log of 
 - Virtual machines with a passed-through graphics card are not found.
 - Strict mode also refuses real computers whose graphics acceleration is switched off. Try the computers of your rooms first.
 
+## Quality
+
+| What | How much (version 0.2.1) |
+| --- | --- |
+| Unit tests | 17 tests with 64 checks, on Moodle 4.5 with MariaDB, 5.0 and 5.3 with PostgreSQL |
+| Browser tests | 2 scenarios with 35 steps in Chrome, on Moodle 4.5, 5.0 and 5.3 |
+| Trial in the browser | five kinds of graphics and a teacher, each as described above |
+
+The names of virtual graphics cards were simulated. Not tested: real virtual machines, phones and tablets. These numbers do not replace a trial on your own site. The [test plan](docs/TEST_PLAN.md) says how to repeat the tests.
+
 ## Requirements and installation
 
 Moodle 4.5 to 5.3.
