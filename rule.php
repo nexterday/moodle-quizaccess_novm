@@ -42,11 +42,7 @@ class quizaccess_novm extends access_rule_base {
 
     #[\Override]
     public static function make(quiz_settings $quizobj, $timenow, $canignoretimelimits) {
-        // Teachers and previews are never blocked.
-        if (empty($quizobj->get_quiz()->novm_enabled) || $canignoretimelimits) {
-            return null;
-        }
-        return new self($quizobj, $timenow);
+        return empty($quizobj->get_quiz()->novm_enabled) ? null : new self($quizobj, $timenow);
     }
 
     #[\Override]
@@ -57,7 +53,8 @@ class quizaccess_novm extends access_rule_base {
     #[\Override]
     public function is_preflight_check_required($attemptid) {
         global $SESSION;
-        return empty($SESSION->novmcheckedquizzes[$this->quiz->id]);
+        // Teachers see the description, but their previews are never checked.
+        return !$this->quizobj->is_preview_user() && empty($SESSION->novmcheckedquizzes[$this->quiz->id]);
     }
 
     #[\Override]
