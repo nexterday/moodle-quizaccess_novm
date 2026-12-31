@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 326" role="img" aria-labelledby="t">
+<title id="t">What the browser reports, and the decision in normal and strict mode. A real graphics card starts the quiz in both; a virtual machine may get in. A virtual graphics card is refused in both. Drawing by software starts in normal mode, where a virtual machine may get in, and is refused in strict mode, where a real computer may be refused. No name starts in both; a virtual machine may get in. Nothing at all is refused in both; a real computer may be refused.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<text x="2" y="24" font-size="17" font-weight="700" fill="#9198a1" text-anchor="start" xml:space="preserve">browser reports</text>
+<text x="302" y="24" font-size="17" font-weight="700" fill="#9198a1" text-anchor="middle" xml:space="preserve">normal</text>
+<text x="418" y="24" font-size="17" font-weight="700" fill="#9198a1" text-anchor="middle" xml:space="preserve">strict</text>
+<text x="500" y="24" font-size="17" font-weight="700" fill="#9198a1" text-anchor="start" xml:space="preserve">possible mistake</text>
+<text x="2" y="74" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">real graphics card</text>
+<rect x="252" y="44" width="100" height="46" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="302" y="73" font-size="17" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">start</text>
+<rect x="368" y="44" width="100" height="46" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="418" y="73" font-size="17" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">start</text>
+<text x="500" y="74" font-size="17" font-weight="400" fill="#ff9b8f" text-anchor="start" xml:space="preserve">virtual machine gets in</text>
+<text x="2" y="130" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">virtual graphics card</text>
+<rect x="252" y="100" width="100" height="46" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.6"/>
+<text x="302" y="129" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle" xml:space="preserve">refuse</text>
+<rect x="368" y="100" width="100" height="46" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.6"/>
+<text x="418" y="129" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle" xml:space="preserve">refuse</text>
+<path d="M502 124H524" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="2" y="186" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">drawing by software</text>
+<rect x="252" y="156" width="100" height="46" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="302" y="185" font-size="17" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">start</text>
+<rect x="368" y="156" width="100" height="46" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.6"/>
+<text x="418" y="185" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle" xml:space="preserve">refuse</text>
+<text x="500" y="176" font-size="15" font-weight="400" fill="#ff9b8f" text-anchor="start" xml:space="preserve">normal: virtual machine gets in</text>
+<text x="500" y="197" font-size="15" font-weight="400" fill="#ff9b8f" text-anchor="start" xml:space="preserve">strict: real computer refused</text>
+<text x="2" y="242" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">no name</text>
+<rect x="252" y="212" width="100" height="46" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="302" y="241" font-size="17" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">start</text>
+<rect x="368" y="212" width="100" height="46" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<text x="418" y="241" font-size="17" font-weight="400" fill="#e6edf3" text-anchor="middle" xml:space="preserve">start</text>
+<text x="500" y="242" font-size="17" font-weight="400" fill="#ff9b8f" text-anchor="start" xml:space="preserve">virtual machine gets in</text>
+<text x="2" y="298" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">nothing at all</text>
+<rect x="252" y="268" width="100" height="46" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.6"/>
+<text x="302" y="297" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle" xml:space="preserve">refuse</text>
+<rect x="368" y="268" width="100" height="46" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.6"/>
+<text x="418" y="297" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle" xml:space="preserve">refuse</text>
+<text x="500" y="298" font-size="17" font-weight="400" fill="#ff9b8f" text-anchor="start" xml:space="preserve">real computer refused</text>
+</g>
+</svg>
