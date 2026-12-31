@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 296" role="img" aria-labelledby="t">
+<title id="t">Drawing by software: No graphics card in use. Common in virtual machines, but also on real computers where acceleration is off. No name: Some browsers hide it. The attempt starts, and the case is noted. Nothing at all: For example without JavaScript. The attempt is refused.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="896" height="276" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="129" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">other cases</text>
+<text x="24" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">browser reports</text>
+<text x="306" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">meaning</text>
+<path d="M24 78H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="104" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Drawing by software</text>
+<text x="306" y="104" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">No graphics card in use. Common in virtual</text>
+<text x="306" y="126" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">machines, but also on real computers where</text>
+<text x="306" y="148" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">acceleration is off</text>
+<path d="M24 162H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="188" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">No name</text>
+<text x="306" y="188" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Some browsers hide it. The attempt starts,</text>
+<text x="306" y="210" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">and the case is noted</text>
+<path d="M24 224H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="250" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Nothing at all</text>
+<text x="306" y="250" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">For example without JavaScript. The attempt</text>
+<text x="306" y="272" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">is refused</text>
+</g>
+</svg>
