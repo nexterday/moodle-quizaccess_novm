@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. A real computer draws by software, because graphics acceleration is off in its browser. Strict mode refuses it, because many virtual machines look the same. With acceleration switched on, the quiz starts.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="191" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 a real computer</text>
+<rect x="36" y="62" width="216" height="92" rx="5" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M144.0 154v10M122.0 165h44" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="144.0" y="98" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">graphics card</text>
+<text x="144.0" y="118" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">is not used</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Acceleration is off in</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">the browser.</text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="170" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 it is refused</text>
+<rect x="342" y="62" width="216" height="92" rx="5" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<path d="M450.0 154v10M428.0 165h44" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<text x="450.0" y="98" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">quiz does</text>
+<text x="450.0" y="118" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">not open</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Many virtual machines</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">look exactly like this.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="160" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 switch it on</text>
+<rect x="648" y="62" width="216" height="92" rx="5" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+<path d="M756.0 154v10M734.0 165h44" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+<text x="756.0" y="98" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">graphics card</text>
+<text x="756.0" y="118" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">is used</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Now the browser names the</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">real card. The quiz opens.</text>
+</g>
+</svg>
