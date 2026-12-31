@@ -1,55 +1,63 @@
-# No virtual machine quiz access rule for Moodle
+# No virtual machine quiz access rule
 
-**Experimental, and subject to false positives. Use at your own risk.**
+Checks before a Moodle quiz starts whether the computer looks like a virtual machine.
 
-A quiz access rule (`quizaccess_novm`) that checks the browser before an attempt starts and refuses virtual machines.
+A virtual machine is a computer that runs as a program inside another one. In a computer-based exam, a student could use it to keep other
+programs open unseen. This plugin asks the browser for the name of the graphics card before an attempt starts. If the name belongs to
+a virtual machine, the quiz does not open.
 
-## How it works
+**Experimental, and subject to false positives. Use at your own risk.** The check is a hurdle, not proctoring. The answer comes from the
+student's own browser, so somebody with technical knowledge can forge it.
 
-Before an attempt starts or continues, a script reads the name of the graphics card (WebGL) and sends it with the start form.
-The server refuses names that belong to VMware, VirtualBox, Parallels, QEMU, Hyper-V, Xen and similar systems.
+![Figure 1. A table of what the browser reports, whether the quiz starts in normal and strict mode, and which mistake is possible in each case.](docs/images/figure-1.svg)
 
-| Result | Normal | Strict mode (default) |
-| --- | --- | --- |
-| Virtual graphics card | refused | refused |
-| Software rendering (llvmpipe, SwiftShader, Microsoft Basic Render) | allowed, logged | refused |
-| The browser hides the name | allowed, logged | allowed, logged |
-| No report, for example without JavaScript | refused | refused |
+*Figure 1. No setting avoids both mistakes. Strict mode, the default, stops more virtual machines and also some real computers.*
 
-Teachers and previews are never checked. Each finding is an event in the log of the course.
+## Method
+
+The names of VMware, VirtualBox, Parallels, QEMU, Hyper-V, Xen and similar systems are refused. The other cases need a decision:
+
+| Browser reports | Meaning |
+|:--|:--|
+| Drawing by software | No graphics card in use. Common in virtual machines, but also on real computers where acceleration is off |
+| No name | Some browsers hide it. The attempt starts, and the case is noted |
+| Nothing at all | For example without JavaScript. The attempt is refused |
+
+Teachers and previews are never checked. Each case that stands out is noted in the log of the course.
 
 ## Limits
 
-- The report comes from the browser of the learner, so somebody with technical knowledge can forge it. This is a hurdle, not
-  proctoring. For stronger control use Safe Exam Browser.
-- Virtual machines with a passed-through graphics card are not found.
-- Strict mode also refuses real computers whose graphics acceleration is switched off. Try the computers of your rooms first.
+- A virtual machine that uses the real graphics card directly is not found.
+- Strict mode refuses real computers whose graphics acceleration is switched off. Try the computers of your rooms before the first exam.
+- For stronger control, use Safe Exam Browser.
 
-## Quality
+## Evidence
 
-| What | How much (version 0.2.1) |
-| --- | --- |
-| Unit tests | 17 tests with 64 checks, on Moodle 4.5 with MariaDB, 5.0 and 5.3 with PostgreSQL |
-| Browser tests | 2 scenarios with 35 steps in Chrome, on Moodle 4.5, 5.0 and 5.3 |
-| Trial in the browser | five kinds of graphics and a teacher, each as described above |
+Version 0.2.1 passes 17 unit tests and 2 browser scenarios on Moodle 4.5, 5.0 and 5.3. Five kinds of graphics and a teacher were tried
+in the browser, each with the expected result.
 
-The names of virtual graphics cards were simulated. Not tested: real virtual machines, phones and tablets. These numbers do not replace a trial on your own site. The [test plan](docs/TEST_PLAN.md) says how to repeat the tests.
+The names of virtual graphics cards were simulated. **Not tested: real virtual machines, phones and tablets.** The
+[test plan](docs/TEST_PLAN.md) describes a trial for your own rooms.
 
-## Requirements and installation
+## Operation
 
-Moodle 4.5 to 5.3.
+1. Copy a [release](https://github.com/nexterday/moodle-quizaccess_novm/releases) to `mod/quiz/accessrule/novm`
+   (from Moodle 5.1: `public/mod/quiz/accessrule/novm`).
+2. Open *Site administration > Notifications*.
+3. In a quiz, set *Extra restrictions on attempts > Block virtual machines* to **Yes**.
 
-1. Copy the plugin to `mod/quiz/accessrule/novm` (from Moodle 5.1: `public/mod/quiz/accessrule/novm`).
-2. Open **Site administration > Notifications**.
-3. Choose the strict mode under **Site administration > Plugins > Activity modules > Quiz > No virtual machine quiz access rule**.
-4. In a quiz, set **Extra restrictions on attempts > Block virtual machines** to **Yes**.
+Strict mode is set for the whole site, under *Site administration > Plugins > Activity modules > Quiz > No virtual machine quiz access
+rule*.
 
-## Privacy
+The plugin stores one setting per quiz and no personal data. The Moodle log receives the user, the quiz and the part of the name
+that matched, not the full report.
 
-The plugin stores one setting per quiz and no personal data. Findings go to the standard log of Moodle: user, quiz and the
-part of the name that matched. The full report is not stored.
+Further reading: [changes](CHANGELOG.md), [support](SUPPORT.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md).
 
-## Support and licence
+## Colophon
 
-See [SUPPORT.md](SUPPORT.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
-GNU GPL v3 or later, see [LICENSE](LICENSE).
+| Checks on `main` | Current release | Moodle | Licence |
+|:--|:--|:--|:--|
+| [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_novm/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_novm/actions/workflows/ci.yml) | [![Latest release](https://img.shields.io/github/v/release/nexterday/moodle-quizaccess_novm?include_prereleases&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_novm/releases) | 4.5 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+
+Copyright 2026 [Nexterday](https://github.com/nexterday). Provided without warranty. Use at your own risk.
